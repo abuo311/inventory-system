@@ -1,0 +1,67 @@
+{
+  "restaurant": {
+    "label": "Restaurant / Café",
+    "description": "Menu items, table service, optional ingredient stock tracking.",
+    "terms": { "item": "Menu item", "items": "Menu items", "category": "Menu section", "customer": "Customer", "table": "Table" },
+    "features": { "barcode": false, "expiry": false, "batch": false, "prescription": false, "table_service": true, "credit": true, "tax": true, "discount": true, "track_stock_default": false, "allow_negative_stock": true },
+    "units": ["plate", "bowl", "cup", "portion", "bottle", "kg", "pc"],
+    "categories": ["Starters", "Mains", "Sides", "Desserts", "Drinks"],
+    "custom_fields": [ { "key": "prep_time", "label": "Prep time (minutes)", "type": "number" } ]
+  },
+  "pharmacy": {
+    "label": "Pharmacy",
+    "description": "Expiry and batch tracking, prescription-only items, patients.",
+    "terms": { "item": "Medicine", "items": "Medicines", "category": "Drug class", "customer": "Patient", "table": "Table" },
+    "features": { "barcode": true, "expiry": true, "batch": true, "prescription": true, "table_service": false, "credit": true, "tax": false, "discount": true, "track_stock_default": true, "allow_negative_stock": false },
+    "units": ["tablet", "capsule", "strip", "bottle", "sachet", "tube", "vial", "box", "pc"],
+    "categories": ["Antibiotics", "Pain relief", "Antimalarials", "Vitamins & supplements", "First aid", "Personal care", "Baby care", "Medical devices"],
+    "custom_fields": [
+      { "key": "generic_name", "label": "Generic name", "type": "text" },
+      { "key": "strength", "label": "Strength (e.g. 500mg)", "type": "text" },
+      { "key": "dosage_form", "label": "Dosage form", "type": "select", "options": ["Tablet", "Capsule", "Syrup", "Injection", "Cream / ointment", "Drops", "Other"] }
+    ]
+  },
+  "provision": {
+    "label": "Provision store / Mini-mart",
+    "description": "Barcode scanning, expiry dates, credit customers.",
+    "terms": { "item": "Product", "items": "Products", "category": "Category", "customer": "Customer", "table": "Table" },
+    "features": { "barcode": true, "expiry": true, "batch": false, "prescription": false, "table_service": false, "credit": true, "tax": false, "discount": true, "track_stock_default": true, "allow_negative_stock": false },
+    "units": ["pc", "pack", "carton", "kg", "litre", "bag", "tin", "bottle", "dozen"],
+    "categories": ["Beverages", "Groceries", "Snacks", "Toiletries", "Household", "Frozen", "Dairy", "Bakery"],
+    "custom_fields": [ { "key": "brand", "label": "Brand", "type": "text" } ]
+  },
+  "pub": {
+    "label": "Pub / Bar",
+    "description": "Drinks, table numbers, customer tabs (pay later).",
+    "terms": { "item": "Drink", "items": "Drinks", "category": "Type", "customer": "Customer", "table": "Table" },
+    "features": { "barcode": true, "expiry": false, "batch": false, "prescription": false, "table_service": true, "credit": true, "tax": false, "discount": true, "track_stock_default": true, "allow_negative_stock": true },
+    "units": ["bottle", "can", "shot", "glass", "jug", "crate", "pc"],
+    "categories": ["Beer", "Wine", "Spirits", "Soft drinks", "Cocktails", "Snacks", "Grills"],
+    "custom_fields": [
+      { "key": "abv", "label": "Alcohol % (ABV)", "type": "number" },
+      { "key": "volume_ml", "label": "Volume (ml)", "type": "number" }
+    ]
+  },
+  "retail": {
+    "label": "General retail shop",
+    "description": "Clothing, electronics, hardware and other general goods.",
+    "terms": { "item": "Product", "items": "Products", "category": "Category", "customer": "Customer", "table": "Table" },
+    "features": { "barcode": true, "expiry": false, "batch": false, "prescription": false, "table_service": false, "credit": true, "tax": false, "discount": true, "track_stock_default": true, "allow_negative_stock": false },
+    "units": ["pc", "pair", "set", "box", "metre", "kg"],
+    "categories": ["Clothing", "Electronics", "Accessories", "Home & kitchen", "Other"],
+    "custom_fields": [
+      { "key": "brand", "label": "Brand", "type": "text" },
+      { "key": "size", "label": "Size", "type": "text" },
+      { "key": "color", "label": "Colour", "type": "text" }
+    ]
+  },
+  "custom": {
+    "label": "Something else (blank)",
+    "description": "Start simple and switch on only what you need under Settings.",
+    "terms": { "item": "Product", "items": "Products", "category": "Category", "customer": "Customer", "table": "Table" },
+    "features": { "barcode": false, "expiry": false, "batch": false, "prescription": false, "table_service": false, "credit": true, "tax": false, "discount": true, "track_stock_default": true, "allow_negative_stock": false },
+    "units": ["pc", "kg", "pack"],
+    "categories": [],
+    "custom_fields": []
+  }
+}

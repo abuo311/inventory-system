@@ -1,0 +1,14 @@
+Options -Indexes
+
+# Never serve credentials or internals
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Service worker needs to be able to control the whole app folder
+<Files "sw.js">
+  Header set Service-Worker-Allowed "./"
+  Header set Cache-Control "no-cache"
+</Files>
+
+AddType application/manifest+json .webmanifest
